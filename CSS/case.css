@@ -9,9 +9,10 @@
    Hairlines, square corners, no shadows, no glows, no decoration.
    ========================================================================== */
 :root {
-  --f-head: 'Big Shoulders', Impact, 'Arial Narrow', sans-serif;
-  --f-accent: 'Dela Gothic One', Impact, sans-serif;
-  --f-body: 'Space Mono', ui-monospace, monospace;
+  --f-head: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --f-accent: 'Monsieur La Doulaise', 'EB Garamond', cursive;
+  --f-body: 'Archivo', system-ui, sans-serif;
+  --f-text: 'EB Garamond', Georgia, serif;
   --f-display: var(--f-body); --f-serif: var(--f-head); --f-mono: var(--f-body);
 }
 body { font-family: var(--f-body); font-size: 15px; line-height: 1.7; }
@@ -138,3 +139,23 @@ body { font-family: var(--f-body); font-size: 15px; line-height: 1.7; }
   .c-out li { flex-direction: column; gap: .6rem; }
   .c-out .ov { text-align: left; }
 }
+
+
+/* ==========================================================================
+   Genesis, printed: the same three inks and the same type as the home page.
+   Anton for headlines, a script for the one word that matters, Garamond to
+   read, Archivo capitals for labels. Hard edges and flat offset shadows.
+   ========================================================================== */
+html { font-synthesis: none; }
+body { font-weight: 500; font-size: 14px; line-height: 1.6; }
+p, .hero-sub, .c-body p, .c-step p, .c-pair p, .r-desc, li p { font-family: var(--f-text); font-weight: 400; font-size: clamp(18px, 1.35vw, 22px); line-height: 1.42; }
+.mono, .c-label, .kicker, .nav, .c-tags, .c-meta dt, .menu-foot, .shot-cap { font-weight: 700; letter-spacing: .14em; }
+.hero h1, .c-title, .c-step h3, .c-out .ol, .c-pair h3, .c-stat .num, .c-proc-big, .next-title, .menu-links a, .nav-logo { font-weight: 400; letter-spacing: .005em; }
+.hero h1, .c-title, .next-title { filter: url(#rough-s); }
+.hero h1 em, .c-title em { font-family: var(--f-accent); font-size: 1.05em; text-transform: none; letter-spacing: 0; vertical-align: 0; line-height: .7; padding: 0 .08em; }
+.menu-links a:hover .ml { font-family: var(--f-head); }
+.c-quote p { font-family: var(--f-text); font-style: italic; font-size: clamp(28px, 3.2vw, 56px); line-height: 1.1; letter-spacing: 0; max-width: 20ch; }
+.shot-frame, .c-frame { border: 3px solid var(--fg); box-shadow: 14px 14px 0 var(--accent); }
+.c-sec.dark .shot-frame, .c-sec.dark .c-frame { border-color: var(--dark-fg); }
+.c-meta { border-top: 3px solid var(--fg); }
+.hero h1 em { display: inline-block; line-height: .9; }

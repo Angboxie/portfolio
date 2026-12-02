@@ -19,7 +19,7 @@
     let heroVis = true;
     new IntersectionObserver((e) => { heroVis = e[0].isIntersecting; }).observe($('.hero'));
     AX.liquid({
-      canvas: $('#tbSym'), pixel: 0.3, eyes: true, rim: '#c89b18', scale: 1.9, spread: 0.22,
+      canvas: $('#tbSym'), pixel: 0.3, eyes: true, rim: '#e23a26', scale: 1.9, spread: 0.22,
       count: 8, tendrils: 2, visible: () => heroVis,
     }).then((sym) => {
       $('.hero').addEventListener('pointerdown', () => sym.pulse(1));
@@ -121,7 +121,7 @@
       say('All heroes deployed. Fight.');
       if (!AX.reduce) {
         gsap.fromTo(iso, { rotation: -45 }, { rotation: 315, duration: 1.6, ease: 'expo.inOut', onComplete: () => gsap.set(iso, { rotation: -45 }) });
-        tiles.filter((x) => x.classList.contains('grass')).forEach((x, i) => gsap.fromTo(x, { background: '#c89b18' }, { background: '', duration: 0.6, delay: i * 0.02, ease: 'steps(3)', clearProps: 'background' }));
+        tiles.filter((x) => x.classList.contains('grass')).forEach((x, i) => gsap.fromTo(x, { background: '#e23a26' }, { background: '', duration: 0.6, delay: i * 0.02, ease: 'steps(3)', clearProps: 'background' }));
       }
     }
   };

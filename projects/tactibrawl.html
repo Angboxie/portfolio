@@ -6,11 +6,11 @@
   <script>try{document.documentElement.dataset.tr=sessionStorage.getItem('ax-tr')||'goo'}catch(e){}</script>
   <title>Tactibrawl / Angbo Xie</title>
   <meta name="description" content="Tactibrawl: a pixel-art tactical brawler designed and prototyped in Figma. Game UI case study by Angbo Xie."/>
-  <meta name="theme-color" content="#0a0a0a"/>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d4ff00'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%2309090b'%3EAX%3C/text%3E%3C/svg%3E"/>
+  <meta name="theme-color" content="#0b0908"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e23a26'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%2309090b'%3EAX%3C/text%3E%3C/svg%3E"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&family=Dela+Gothic+One&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Monsieur+La+Doulaise&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../CSS/base.css"/>
   <link rel="stylesheet" href="../CSS/infect.css"/>
   <link rel="stylesheet" href="../CSS/case.css"/>
@@ -22,10 +22,10 @@
   </script>
   <style>
     :root {
-      --bg: #0a0a0a; --fg: #e8e4d0; --alt: #141414;
-      --accent: #c89b18; --accent-ink: #0a0a0a; --curtain: #c89b18;
-      --dark: #111; --dark-fg: #e8e4d0; --dark-accent: #c89b18;
-      --line: rgba(232,228,208,.16);
+      --bg: #0b0908; --fg: #ece3cd; --alt: #15110f;
+      --accent: #e23a26; --accent-ink: #ece3cd; --curtain: #e23a26;
+      --dark: #15110f; --dark-fg: #ece3cd; --dark-accent: #e23a26;
+      --line: rgba(236,227,205,.18);
     }
 
     /* hero: the game's own loading art does the talking */
@@ -86,7 +86,7 @@
     .pips i.on { background: var(--c); }
     .r-desc { padding-top: .8rem; border-top: 1px solid var(--line); }
 
-    .menu { --accent: #c89b18; --accent-ink: #0a0a0a; }
+    .menu { --accent: #e23a26; --accent-ink: #ece3cd; }
 
     @media (max-width: 900px) {
       .gal-track { flex-direction: column; width: auto; gap: 6vh; }
@@ -99,6 +99,7 @@
   </style>
 </head>
 <body data-no-drips>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="rough-s" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" result="fine"/><feDisplacementMap in="SourceGraphic" in2="fine" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 
 <svg class="goo-defs" aria-hidden="true" focusable="false"><defs>
   <filter id="goo" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter>

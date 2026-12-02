@@ -5,134 +5,251 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
   <title>Angbo Xie. UX designer and IT director, Melbourne</title>
   <meta name="description" content="Angbo Xie designs interfaces, maps data and builds the systems behind them. UX designer at Value Advisory Partners and Director of IT at the Design Student Society, University of Melbourne."/>
-  <meta name="theme-color" content="#070506"/>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23070506'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23ff4a1f'/%3E%3C/svg%3E"/>
+  <meta name="theme-color" content="#0b0908"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230b0908'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23e23a26'/%3E%3C/svg%3E"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Monsieur+La+Doulaise&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&text=%E8%B0%A2%E6%98%82%E4%BC%AF&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="CSS/genesis.css"/>
-  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+  <script>document.documentElement.classList.add('js'); if (innerWidth / innerHeight < .95) document.documentElement.classList.add('tall');</script>
 </head>
 <body>
 
-<canvas id="gl" aria-hidden="true"></canvas>
+<!-- ink that has been through a photocopier: the edges wander and the solids wear through -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" seed="9" result="fine"/>
+      <feDisplacementMap in="SourceGraphic" in2="fine" scale="6" xChannelSelector="R" yChannelSelector="G" result="frayed"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="23" result="wear"/>
+      <feColorMatrix in="wear" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -10.4" result="holes"/>
+      <feComposite in="frayed" in2="holes" operator="out"/>
+    </filter>
+    <filter id="rough-s" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" result="fine"/>
+      <feDisplacementMap in="SourceGraphic" in2="fine" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
 
-<header class="nav mono">
-  <a href="#top" class="nav-logo" aria-label="Angbo Xie, back to start">A<i>X</i></a>
+<header class="nav" data-ink="bone">
+  <a href="#top" class="nav-logo" data-go="0" aria-label="Angbo Xie, back to start">A<i>X</i></a>
   <nav class="nav-links" aria-label="Chapters">
-    <a href="#practice">Practice</a>
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#record">Record</a>
+    <a href="#work" data-go="2">Work</a>
+    <a href="#about" data-go="7">About</a>
+    <a href="#record" data-go="8">Record</a>
+    <a href="#contact" data-go="10">Contact</a>
   </nav>
-  <a class="nav-cta" href="#contact">Get in touch</a>
+  <a class="nav-cta" href="Assets/resume.pdf" target="_blank" rel="noopener">Resume &darr;</a>
 </header>
 
-<main>
+<main id="stage">
 
-  <section class="panel hero on" id="top" data-hold=".6" data-ref="Gen 1:1" data-verse="In the beginning God created the heaven and the earth.">
-    <h1 class="t shade">Angbo <i>Xie</i></h1>
-    <div class="row">
-      <p class="line">UX designer and IT director, Melbourne.</p>
-      <div class="cta">
-        <a class="btn" href="#work">Work</a>
-        <a class="btn alt" href="Assets/resume.pdf" target="_blank" rel="noopener">Resume &darr;</a>
-      </div>
+  <!-- ================= the dark: in the beginning ================= -->
+  <div class="level night" data-ground="ink">
+    <div class="world">
+      <section class="st hero" id="top" data-ref="Gen 1:1" data-name="The beginning" data-portal="810,474" data-tportal="409,771">
+        <h1 class="p d rough name a1" style="--x:40;--y:64;--f:380; --tx:14;--ty:120;--tf:322"><span>Angbo</span><span class="sr"> Xie</span></h1>
+        <p class="p d rough name a1" aria-hidden="true" style="--x:1070;--y:486;--f:380; --tx:370;--ty:1010;--tf:322">Xie</p>
+        <p class="p script a3" aria-hidden="true" style="--x:900;--y:60;--f:190;--r:-8; --tx:250;--ty:410;--tf:170;--tr:-8">Genesis</p>
+        <div class="p hands" aria-hidden="true" style="--x:0;--y:250;--w:1600; --tx:-350;--ty:560;--tw:1500">
+          <i class="ink m-adam"></i><i class="ink m-god"></i>
+        </div>
+        <i class="p spark" aria-hidden="true" style="--x:810;--y:474; --tx:409;--ty:771"></i>
+        <div class="p a4" style="--x:60;--y:742;--w:560; --tx:40;--ty:1350;--tw:700">
+          <p class="role">UX designer and IT director, Melbourne.</p>
+          <p class="links"><a href="#work" data-go="2">See the work</a><a href="#contact" data-go="10">Get in touch</a></p>
+        </div>
+        <p class="p verse a4" style="--x:650;--y:770;--w:360; --tx:40;--ty:1080;--tw:310"><b>Gen 1:1</b> In the beginning God created the heaven and the earth.</p>
+      </section>
     </div>
-  </section>
+  </div>
 
-  <section class="panel l" data-hold=".7" data-ref="Gen 1:2" data-verse="And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.">
-    <p class="mono em">Who</p>
-    <p class="scr shade">I design interfaces, map data, and build the systems behind them.</p>
-  </section>
-
-  <section class="panel rad" id="practice" data-hold="1" data-ref="Gen 1:3&ndash;4" data-verse="And God said, Let there be light: and there was light. And God divided the light from the darkness.">
-    <p class="mono em">What I do</p>
-    <ol class="disc shade">
-      <li style="--a:-31deg;--r:24vh;--s:4.6vw">Interface design</li>
-      <li style="--a:3deg;--r:27vh;--s:3.4vw">Research and testing</li>
-      <li style="--a:33deg;--r:22vh;--s:4vw">Front-end build</li>
-      <li class="flip" style="--a:26deg;--r:23vh;--s:4.2vw">Back end and SQL</li>
-      <li class="flip" style="--a:-4deg;--r:28vh;--s:3.3vw">Motion and game UI</li>
-      <li class="flip" style="--a:-27deg;--r:22vh;--s:4.6vw">Maps and data</li>
-    </ol>
-  </section>
-
-  <section class="panel l proj" id="work" data-ref="Gen 1:7" data-verse="And God divided the waters which were under the firmament from the waters which were above the firmament.">
-    <nav class="idx" aria-label="Projects"><b>Work</b><a href="#work" class="cur">I</a><a href="#w2">II</a><a href="#w3">III</a><a href="#w4">IV</a><a href="#w5">V</a></nav>
-    <h2 class="t shade"><a href="https://valueadvisory.co" target="_blank" rel="noopener">Value Advisory</a></h2>
-    <p class="line">Interface design and GIS mapping, where I work now.</p>
-    <a class="shot txt" href="https://valueadvisory.co" target="_blank" rel="noopener"><span>valueadvisory.co &#8599;</span></a>
-  </section>
-
-  <section class="panel r proj" id="w2" data-ref="Gen 1:9" data-verse="Let the waters under the heaven be gathered together unto one place, and let the dry land appear.">
-    <nav class="idx" aria-label="Projects"><b>Work</b><a href="#work">I</a><a href="#w2" class="cur">II</a><a href="#w3">III</a><a href="#w4">IV</a><a href="#w5">V</a></nav>
-    <h2 class="t shade"><a href="https://desunimelb.com" target="_blank" rel="noopener">DES UniMelb</a></h2>
-    <p class="line">The Design Student Society&rsquo;s site, and the SQL behind it.</p>
-    <a class="shot txt" href="https://desunimelb.com" target="_blank" rel="noopener"><span>desunimelb.com &#8599;</span></a>
-  </section>
-
-  <section class="panel l proj" id="w3" data-ref="Gen 1:16" data-verse="And God made two great lights; the greater light to rule the day, and the lesser light to rule the night: he made the stars also.">
-    <nav class="idx" aria-label="Projects"><b>Work</b><a href="#work">I</a><a href="#w2">II</a><a href="#w3" class="cur">III</a><a href="#w4">IV</a><a href="#w5">V</a></nav>
-    <h2 class="t shade"><a href="projects/essentially-australia.html">Essentially Australia</a></h2>
-    <p class="line">Audit and full redesign for a Byron Bay essential oils brand.</p>
-    <a class="shot " href="projects/essentially-australia.html"><img src="Assets/ea-home-desktop.jpg" alt="Redesigned Essentially Australia homepage" decoding="async"/></a>
-  </section>
-
-  <section class="panel r proj" id="w4" data-ref="Gen 1:20" data-verse="Let the waters bring forth abundantly the moving creature that hath life, and fowl that may fly above the earth in the open firmament of heaven.">
-    <nav class="idx" aria-label="Projects"><b>Work</b><a href="#work">I</a><a href="#w2">II</a><a href="#w3">III</a><a href="#w4" class="cur">IV</a><a href="#w5">V</a></nav>
-    <h2 class="t shade"><a href="projects/casepop.html">Casepop AU</a></h2>
-    <p class="line">A phone case brand for local artists. I co-founded it and built the storefront.</p>
-    <a class="shot " href="projects/casepop.html"><img src="Assets/cp-home.jpg" alt="The live Casepop AU storefront" decoding="async"/></a>
-  </section>
-
-  <section class="panel l proj" id="w5" data-ref="Gen 1:26" data-verse="And God said, Let us make man in our image, after our likeness.">
-    <nav class="idx" aria-label="Projects"><b>Work</b><a href="#work">I</a><a href="#w2">II</a><a href="#w3">III</a><a href="#w4">IV</a><a href="#w5" class="cur">V</a></nav>
-    <h2 class="t shade"><a href="projects/tactibrawl.html">Tactibrawl</a></h2>
-    <p class="line">A pixel-art tactical brawler, prototyped in Figma.</p>
-    <a class="shot " href="projects/tactibrawl.html"><img src="Assets/tb-splash.jpg" alt="Tactibrawl splash screen" decoding="async"/></a>
-  </section>
-
-  <section class="panel r" id="about" data-hold="1" data-ref="Gen 1:27" data-verse="So God created man in his own image, in the image of God created he him.">
-    <p class="mono em">About me</p>
-    <div class="who">
-      <figure class="me"><img src="Assets/angbo-now.jpg" alt="Angbo Xie, in sunglasses and a blue patterned shirt, sitting against a brick wall"/></figure>
-      <p class="line">I&rsquo;m Angbo. I like knowing how the whole thing works: research, interface, database.</p>
+  <!-- ================= the light ================= -->
+  <div class="level red" data-ground="red">
+    <div class="world">
+      <section class="st light" id="practice" data-ref="Day I" data-name="Light" >
+        <i class="p star" aria-hidden="true" style="--x:650;--y:30;--w:150;--r:-14; --tx:640;--ty:820;--tw:170;--tr:-14"></i>
+        <i class="p star" aria-hidden="true" style="--x:1440;--y:740;--w:110;--r:18; --tx:30;--ty:60;--tw:120;--tr:18"></i>
+        <div class="p seal" style="--x:750;--y:110;--w:680; --tx:50;--ty:90;--tw:700">
+          <svg class="turn" viewBox="-340 -340 680 680" aria-hidden="true">
+            <defs><path id="arc" d="M0,-296 a296,296 0 1,1 -0.01,0"/></defs>
+            <g fill="none" stroke="#ece3cd">
+              <circle r="222" stroke-width="2.5"/>
+              <circle r="243" stroke-width="30" stroke-dasharray="2.2 5.8"/>
+              <circle r="264" stroke-width="4"/>
+            </g>
+            <text class="seal-text" fill="#0b0908"><textPath href="#arc" textLength="1846" lengthAdjust="spacing">Interface design ✶ Research and testing ✶ Front-end build ✶ Back end and SQL ✶ Motion and game UI ✶ Maps and data ✶</textPath></text>
+          </svg>
+          <div class="disc"><i class="ink m-dore" role="img" aria-label="Engraving of light breaking through cloud over dark water"></i></div>
+        </div>
+        <ul class="sr">
+          <li>Interface design</li><li>Research and testing</li><li>Front-end build</li><li>Back end and SQL</li><li>Motion and game UI</li><li>Maps and data</li>
+        </ul>
+        <h2 class="p d say" style="--x:60;--y:176;--w:640;--f:98; --tx:40;--ty:830;--tw:720;--tf:98">I <em>design</em> interfaces, <em>map</em> data, and <em>build</em> the systems behind them.</h2>
+        <p class="p verse" style="--x:60;--y:74;--w:480; --tx:40;--ty:1490;--tw:600"><b>The first day &middot; Gen 1:3</b> And God said, Let there be light: and there was light.</p>
+      </section>
     </div>
-    <p class="scr sm shade">Figma, Protopie, After Effects, Framer, Webflow, HTML, CSS and JavaScript, SQL, GIS, data visualisation.</p>
-    <div class="cta">
-      <a class="btn" href="Assets/resume.pdf" target="_blank" rel="noopener">Resume &darr;</a>
-      <a class="btn alt" href="https://au.linkedin.com/in/angboxie" target="_blank" rel="noopener">LinkedIn &#8599;</a>
-    </div>
-  </section>
+  </div>
 
-  <section class="panel r skew" id="record" data-ref="Gen 2:9" data-verse="The tree of life also in the midst of the garden, and the tree of knowledge of good and evil.">
-    <p class="mono em">Record</p>
-    <p class="scr shade">
-      <sup>Now</sup>UX designer <i>at Value Advisory Partners.</i>
-      <sup>Now</sup>Director of IT <i>for the Design Student Society, University of Melbourne.</i>
-      <sup>2024</sup>Co-founder <i>of Casepop AU.</i>
-      <sup>2024</sup>Bachelor of Design <i>at the University of Melbourne.</i>
-      <sup>2022</sup>Design intern <i>at Uber, Singapore.</i>
-    </p>
-  </section>
+  <!-- ================= the sheet: everything that was made, printed on one side ================= -->
+  <div class="level paper" data-ground="bone">
+    <div class="world">
 
-  <section class="panel b" id="contact" data-ref="Gen 2:15" data-verse="And the LORD God took the man, and put him into the garden of Eden.">
-    <p class="mono em">Get in touch</p>
-    <a class="mail shade" href="mailto:xie109714@gmail.com">xie109714@gmail.com</a>
-    <div class="cta">
-      <a class="btn" href="https://au.linkedin.com/in/angboxie" target="_blank" rel="noopener">LinkedIn &#8599;</a>
-      <a class="btn alt" href="Assets/resume.pdf" target="_blank" rel="noopener">Resume &darr;</a>
+      <section class="st w1" id="work" data-ref="Day II" data-name="Value Advisory">
+        <i class="p ink art m-wave tone" role="img" aria-label="Woodblock print of a great wave" style="--x:960;--y:330;--w:700; --tx:260;--ty:980;--tw:720"></i>
+        <p class="p d rough num" aria-hidden="true" style="--x:1420;--y:40;--f:250; --tx:610;--ty:60;--tf:250">II</p>
+        <a class="p shot" href="https://valueadvisory.co" target="_blank" rel="noopener" style="--x:430;--y:120;--w:1010;--r:-3; --tx:30;--ty:600;--tw:740;--tr:-3"><img src="Assets/va-home.jpg" alt="Value Advisory Partners homepage: a headline over an aerial photograph of a motorway interchange" decoding="async"/></a>
+        <h2 class="p d rough up" style="--x:44;--y:856;--f:196; --tx:36;--ty:90;--tf:186"><a href="https://valueadvisory.co" target="_blank" rel="noopener"><span>Value</span><span>Advisory</span></a></h2>
+        <div class="p label" style="--x:1150;--y:640;--w:400;--r:2; --tx:40;--ty:1120;--tw:640;--tr:2">
+          <p class="tag idx"><b>Day II</b> of VII</p>
+          <p class="desc">Interface design and GIS mapping, where I work now.</p>
+          <ul class="tags"><li>UX design</li><li>GIS mapping</li><li>Now</li></ul>
+          <a class="go" href="https://valueadvisory.co" target="_blank" rel="noopener">valueadvisory.co &#8599;</a>
+        </div>
+      </section>
     </div>
-  </section>
+  </div>
+
+  <div class="level paper" data-ground="bone">
+    <div class="world">
+      <section class="st w2" id="w2" data-ref="Day III" data-name="DES UniMelb">
+        <i class="p ink art m-lily" role="img" aria-label="Engraving of a lily in flower" style="--x:1330;--y:300;--w:330;--r:8; --tx:520;--ty:760;--tw:330;--tr:8"></i>
+        <p class="p d rough num" aria-hidden="true" style="--x:60;--y:50;--f:250; --tx:40;--ty:60;--tf:250">III</p>
+        <h2 class="p d rough over one" style="--x:26;--y:536;--f:292; --tx:30;--ty:850;--tf:196"><a href="https://desunimelb.com" target="_blank" rel="noopener"><span>DES </span><span>UniMelb</span></a></h2>
+        <a class="p shot" href="https://desunimelb.com" target="_blank" rel="noopener" style="--x:590;--y:66;--w:800;--r:4; --tx:60;--ty:330;--tw:700;--tr:4"><img src="Assets/des-home.jpg" alt="Design Student Society homepage: tall type reading a place for ideas, a space for design, a community for everyone" decoding="async"/></a>
+        <div class="p label" style="--x:70;--y:300;--w:430;--r:-3; --tx:110;--ty:1290;--tw:640;--tr:-2">
+          <p class="tag idx"><b>Day III</b> of VII</p>
+          <p class="desc">The Design Student Society&rsquo;s site, and the SQL behind it.</p>
+          <ul class="tags"><li>Web build</li><li>SQL</li><li>Now</li></ul>
+          <a class="go" href="https://desunimelb.com" target="_blank" rel="noopener">desunimelb.com &#8599;</a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="level night" data-ground="ink">
+    <div class="world">
+      <section class="st w3" id="w3" data-ref="Day IV" data-name="Essentially Australia">
+        <i class="p ink art m-moon" role="img" aria-label="The full moon" style="--x:1150;--y:-150;--w:470; --tx:400;--ty:880;--tw:560"></i>
+        <a class="p shot arch" href="projects/essentially-australia.html" style="--x:110;--y:70;--w:560;--h:760;--r:-2; --tx:150;--ty:70;--tw:500;--th:640;--tr:-2"><img src="Assets/ea-home-desktop.jpg" alt="Redesigned Essentially Australia homepage" decoding="async"/></a>
+        <h2 class="p d rough over" style="--x:720;--y:150;--f:172; --tx:30;--ty:640;--tf:150"><a href="projects/essentially-australia.html"><span>Essentially</span><span>Australia</span></a></h2>
+        <p class="p d rough num" aria-hidden="true" style="--x:1330;--y:560;--f:250; --tx:560;--ty:1010;--tf:230">IV</p>
+        <div class="p label" style="--x:760;--y:590;--w:460;--r:1.5; --tx:40;--ty:1010;--tw:500;--tr:1.5">
+          <p class="tag idx"><b>Day IV</b> of VII</p>
+          <p class="desc">Audit and full redesign for a Byron Bay essential oils brand.</p>
+          <ul class="tags"><li>Audit</li><li>Redesign</li><li>Case study</li></ul>
+          <a class="go" href="projects/essentially-australia.html">Read the case study &rarr;</a>
+        </div>
+        <i class="p star dark" aria-hidden="true" style="--x:1290;--y:60;--w:130;--r:12; --tx:620;--ty:1380;--tw:130;--tr:12"></i>
+      </section>
+    </div>
+  </div>
+
+  <div class="level paper" data-ground="bone">
+    <div class="world">
+      <section class="st w4" id="w4" data-ref="Day V" data-name="Casepop AU">
+        <i class="p blk red-b" aria-hidden="true" style="--x:30;--y:36;--w:1540;--h:828;--r:-1; --tx:24;--ty:40;--tw:752;--th:1520;--tr:-1"></i>
+        <i class="p ink art m-dove tone" role="img" aria-label="Engraving of a dove in flight" style="--x:70;--y:440;--w:470; --tx:330;--ty:560;--tw:520"></i>
+        <h2 class="p d rough over" style="--x:70;--y:86;--f:290; --tx:50;--ty:90;--tf:212"><a href="projects/casepop.html"><span>Casepop</span><span class="bone">AU</span></a></h2>
+        <a class="p shot tallshot" href="projects/casepop.html" style="--x:1020;--y:96;--w:470;--h:690;--r:5; --tx:270;--ty:620;--tw:460;--th:620;--tr:5"><img src="Assets/cp-home.jpg" alt="The live Casepop AU storefront" decoding="async"/></a>
+        <p class="p d rough num ink-c" aria-hidden="true" style="--x:400;--y:420;--f:130; --tx:60;--ty:640;--tf:210">V</p>
+        <div class="p label" style="--x:570;--y:500;--w:410;--r:-2; --tx:50;--ty:1150;--tw:680;--tr:-2">
+          <p class="tag idx"><b>Day V</b> of VII</p>
+          <p class="desc">A phone case brand for local artists. I co-founded it and built the storefront.</p>
+          <ul class="tags"><li>Co-founder</li><li>Storefront</li><li>2024</li></ul>
+          <a class="go" href="projects/casepop.html">Read the case study &rarr;</a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="level paper" data-ground="bone">
+    <div class="world">
+      <section class="st w5" id="w5" data-ref="Day VI" data-name="Tactibrawl">
+        <i class="p blk ink-b" aria-hidden="true" style="--x:24;--y:30;--w:1552;--h:840;--r:1; --tx:20;--ty:34;--tw:760;--th:1532;--tr:1"></i>
+        <i class="p ink art m-rhino tone-b" role="img" aria-label="Woodcut of a rhinoceros" style="--x:540;--y:500;--w:600; --tx:230;--ty:1160;--tw:560"></i>
+        <a class="p shot on-ink" href="projects/tactibrawl.html" style="--x:640;--y:150;--w:880;--r:-2; --tx:50;--ty:620;--tw:700;--tr:-2"><img src="Assets/tb-splash.jpg" alt="Tactibrawl splash screen" decoding="async"/></a>
+        <h2 class="p d rough over bone" style="--x:76;--y:96;--f:268; --tx:50;--ty:100;--tf:290"><a href="projects/tactibrawl.html"><span>Tacti</span><span>brawl</span></a></h2>
+        <p class="p d rough num" aria-hidden="true" style="--x:1370;--y:600;--f:230; --tx:560;--ty:1100;--tf:210">VI</p>
+        <div class="p label" style="--x:90;--y:590;--w:450;--r:2; --tx:60;--ty:1130;--tw:520;--tr:2">
+          <p class="tag idx"><b>Day VI</b> of VII</p>
+          <p class="desc">A pixel-art tactical brawler, prototyped in Figma.</p>
+          <ul class="tags"><li>Game UI</li><li>Figma</li><li>Case study</li></ul>
+          <a class="go" href="projects/tactibrawl.html">Read the case study &rarr;</a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="level paper" data-ground="bone">
+    <div class="world">
+      <section class="st about" id="about" data-img="90,54,630" data-timg="60,60,560" data-focus="330,330" data-tfocus="330,400" data-ref="Day VI" data-name="His own image">
+        <i class="p ink m-me" role="img" aria-label="Angbo Xie in sunglasses, printed as if gathered out of dust" style="--x:90;--y:54;--w:630;--r:-2; --tx:60;--ty:60;--tw:560;--tr:-2"></i>
+        <span class="p han" lang="zh-Hans" style="--x:640;--y:60;--f:160; --tx:560;--ty:60;--tf:150">谢昂伯</span>
+        <h2 class="p d rough over" style="--x:880;--y:80;--f:250; --tx:40;--ty:790;--tf:176"><span>I&rsquo;m</span><span>Angbo</span></h2>
+        <p class="p lede" style="--x:890;--y:626;--w:640; --tx:40;--ty:1180;--tw:720">I like knowing how the whole thing works: research, interface, database.</p>
+        <ul class="p tags tools" aria-label="Tools" style="--x:890;--y:736;--w:680; --tx:40;--ty:1390;--tw:720">
+          <li>Figma</li><li>Protopie</li><li>After Effects</li><li>Framer</li><li>Webflow</li><li>HTML, CSS and JavaScript</li><li>SQL</li><li>GIS</li><li>Data visualisation</li>
+        </ul>
+        <p class="p links" style="--x:890;--y:838;--w:660; --tx:40;--ty:1540;--tw:720"><a href="Assets/resume.pdf" target="_blank" rel="noopener">Resume &darr;</a><a href="https://au.linkedin.com/in/angboxie" target="_blank" rel="noopener">LinkedIn &#8599;</a></p>
+        <p class="p verse" style="--x:1290;--y:130;--w:270; --tx:420;--ty:820;--tw:340"><b>The sixth day &middot; Gen 2:7</b> And the LORD God formed man of the dust of the ground.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="level paper" data-ground="bone">
+    <div class="world">
+      <section class="st record" id="record" data-ref="Day VII" data-name="The work ended">
+        <i class="p blk red-b" aria-hidden="true" style="--x:24;--y:30;--w:1552;--h:840;--r:1; --tx:20;--ty:34;--tw:760;--th:1532;--tr:1"></i>
+        <i class="p ink art m-oak tone" role="img" aria-label="Etching of an oak" style="--x:1000;--y:310;--w:560; --tx:300;--ty:1000;--tw:480"></i>
+        <h2 class="p d rough" style="--x:70;--y:70;--f:250; --tx:50;--ty:90;--tf:230">Record</h2>
+        <p class="p script bone" aria-hidden="true" style="--x:560;--y:150;--f:170;--r:-6; --tx:250;--ty:330;--tf:150;--tr:-6">a history</p>
+        <!-- the record grows up a trunk, newest at the top -->
+        <ol class="p cv" style="--x:70;--y:390;--w:1120; --tx:50;--ty:520;--tw:700">
+          <li><b>Now</b><strong>UX designer</strong><span>Value Advisory Partners</span></li>
+          <li><b>Now</b><strong>Director of IT</strong><span>Design Student Society, University of Melbourne</span></li>
+          <li><b>2024</b><strong>Co-founder</strong><span>Casepop AU</span></li>
+          <li><b>2024</b><strong>Bachelor of Design</strong><span>University of Melbourne</span></li>
+          <li><b>2022</b><strong>Design intern</strong><span>Uber, Singapore</span></li>
+        </ol>
+        <p class="p verse on-red" style="--x:1130;--y:120;--w:380; --tx:50;--ty:1440;--tw:660"><b>The seventh day &middot; Gen 2:2</b> And on the seventh day God ended his work which he had made.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="level paper" data-ground="bone">
+    <div class="world">
+      <section class="st eye" id="eye" data-ref="Gen 3:15" data-name="The cross" data-whole="800,1148,.36" data-twhole="400,1230,.74" data-foot="556.3,2373,1.0545" data-tfoot="492.8,2394.7,1.2167">
+        <i class="p ink art m-christ" role="img" aria-label="Engraving of Christ on the cross, clouds parting behind him" style="--x:50;--y:-40;--w:1500; --tx:-250;--ty:200;--tw:1300"></i>
+        <p class="p verse card" style="--x:1130;--y:730;--w:400; --tx:300;--ty:1300;--tw:450"><b>Gen 3:15</b> And I will put enmity between thy seed and her seed.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ================= the dark again: where art thou ================= -->
+  <div class="level red" data-ground="red">
+    <div class="world">
+      <section class="st contact" id="contact" data-land="1170,207" data-tland="400,431" data-ref="Gen 3:15" data-name="The serpent bruised">
+        <p class="p verse" style="--x:60;--y:70;--w:520; --tx:40;--ty:84;--tw:260"><b>Gen 3:15</b> It shall bruise thy head.</p>
+        <i class="p ink art m-foot" role="img" aria-label="Engraving of the foot of the cross: a skull, and the serpent crushed beneath it" style="--x:790;--y:-24;--w:760; --tx:20;--ty:200;--tw:760"></i>
+        <h2 class="p d rough touch" style="--x:24;--y:440;--f:286; --tx:24;--ty:790;--tf:268"><span>Get in </span><span>touch</span></h2>
+        <a class="p mail" href="mailto:xie109714@gmail.com" style="--x:60;--y:752;--f:70; --tx:40;--ty:1370;--tf:68">xie109714@gmail.com</a>
+        <p class="p links" style="--x:1000;--y:774;--w:560; --tx:40;--ty:1474;--tw:700"><a href="https://au.linkedin.com/in/angboxie" target="_blank" rel="noopener">LinkedIn &#8599;</a><a href="Assets/resume.pdf" target="_blank" rel="noopener">Resume &darr;</a></p>
+        <p class="p tag credits" style="--x:60;--y:862;--w:1480; --tx:40;--ty:1548;--tw:720">Angbo Xie &middot; Melbourne, <span data-clock>--:--</span></p>
+      </section>
+    </div>
+  </div>
 
 </main>
 
-<p class="verse" aria-hidden="true"><b class="mono em" id="chap">Gen 1:1</b><span id="verse"></span></p>
-<p class="clock mono" aria-hidden="true">Melbourne, <span data-clock>--:--</span></p>
+<!-- the history: one mark for each chapter -->
+<nav class="rail" aria-label="Chapters in order"></nav>
 <div id="spacer" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
-<script type="module" src="JS/genesis.js"></script>
+<script src="JS/genesis.js" defer></script>
 </body>
 </html>
