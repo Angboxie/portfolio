@@ -13,6 +13,8 @@
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FIX = qs.has('s') ? (+qs.get('s') || 0) + (+qs.get('p') || 0) : null;
   const INK = { bone: '#ece3cd', ink: '#0b0908', red: '#e23a26' };
+  const LITE = matchMedia('(pointer: coarse), (max-width: 860px)').matches;   // phones: no drifting scale, no gradient masks
+  const D = LITE ? 0 : 1;
   const ZOOM = 48;                                // how much smaller each ground is drawn inside the last
 
   const levels = [...document.querySelectorAll('.level')].map((el, i) => ({ el, i, world: el.querySelector('.world'), ground: el.dataset.ground }));
@@ -94,7 +96,7 @@
       } else if (way === 'divide') {
         /* the waters divided: the ground parts along the horizon */
         b.clipPath = 'inset(' + (50 - e * 50) + '% 0)';
-        A.L.world.style.transform = at(1 + .14 * e); B.L.world.style.transform = at(1.16 - .16 * e);
+        A.L.world.style.transform = at(1 + .14 * e * D); B.L.world.style.transform = at(1 + .16 * (1 - e) * D);
       } else if (way === 'rise') {
         /* the dry land appears: a ridge comes up from the foot of the window */
         const y0 = 118 - e * 140, pts = ridge.map((r, n) => (n / 24 * 100).toFixed(2) + '% ' + (y0 - r * 18).toFixed(2) + '%');
@@ -103,16 +105,16 @@
         B.L.world.style.transform = 'translate(0,' + ((1 - e) * vh * .12) + 'px) ' + base;
       } else if (way === 'star') {
         /* lights in the firmament: a star opens and turns */
-        const D = Math.hypot(vw, vh) / 2, R = D / .4 * (Math.pow(40, e) - 1) / 39, rot = -Math.PI / 2 + (1 - e) * 1.1, pts = [];
+        const far = Math.hypot(vw, vh) / 2, R = far / .4 * (Math.pow(40, e) - 1) / 39, rot = -Math.PI / 2 + (1 - e) * 1.1, pts = [];
         for (let n = 0; n < 10; n++) { const r = n % 2 ? R * .42 : R, an = rot + n * Math.PI / 5; pts.push((vw / 2 + r * Math.cos(an)).toFixed(1) + 'px ' + (vh / 2 + r * Math.sin(an)).toFixed(1) + 'px'); }
         b.clipPath = 'polygon(' + pts.join(',') + ')';
-        B.L.world.style.transform = at(1.3 - .3 * e);
+        B.L.world.style.transform = at(1 + .3 * (1 - e) * D);
       } else if (way === 'sheet') {
         /* a fresh sheet swings in across the last, as a wing would */
         b.transformOrigin = '0% 100%';
         b.transform = 'translate(' + ((1 - e) * vw * 1.08) + 'px,0) rotate(' + ((1 - e) * 16) + 'deg)';
         b.boxShadow = '-18px 0 0 rgba(11,9,8,.28)';
-        A.L.world.style.transform = at(1 - .07 * e);
+        A.L.world.style.transform = at(1 - .07 * e * D);
       } else if (way === 'dots') {
         /* a halftone screen fills in until it prints solid */
         const P = Math.max(34, vw / 30), r = e * P * .53;
@@ -123,8 +125,9 @@
         /* his own image: the rings of the portrait spread from the face */
         const f = nums((tall ? B.el.dataset.tfocus : B.el.dataset.focus) || (W / 2) + ',' + (H / 2)), fx = cx + fit * (f[0] - W / 2), fy = cy + fit * (f[1] - H / 2);
         const P = Math.max(22, vw / 46), w = e * (P + 1);
-        mask(b, 'repeating-radial-gradient(circle at ' + fx.toFixed(1) + 'px ' + fy.toFixed(1) + 'px, #000 0 ' + w.toFixed(2) + 'px, transparent ' + w.toFixed(2) + 'px ' + P + 'px)');
-        A.L.world.style.transform = at(1 + .06 * e);
+        if (LITE) b.clipPath = 'circle(' + (e * Math.hypot(vw, vh)).toFixed(1) + 'px at ' + fx.toFixed(1) + 'px ' + fy.toFixed(1) + 'px)';
+        else mask(b, 'repeating-radial-gradient(circle at ' + fx.toFixed(1) + 'px ' + fy.toFixed(1) + 'px, #000 0 ' + w.toFixed(2) + 'px, transparent ' + w.toFixed(2) + 'px ' + P + 'px)');
+        A.L.world.style.transform = at(1 + .06 * e * D);
       } else if (way === 'image') {
         /* in his own image: the new sheet first shows only in the shape of the man, exactly where he stands,
            and then the shape grows until it is the whole sheet */
@@ -132,7 +135,7 @@
         const px = cx + fit * (g[0] - W / 2), py = cy + fit * (g[1] - H / 2), ox = px + pw * .5, oy = py + ph * .62;
         const S = Math.hypot(vw, vh) / (pw * .3), s = t < .34 ? smooth(t / .34) : Math.pow(S, smooth((t - .34) / .66));
         b.clipPath = 'polygon(' + MAN.map(([u, v]) => (ox + (px + u * pw - ox) * s).toFixed(1) + 'px ' + (oy + (py + v * ph - oy) * s).toFixed(1) + 'px').join(',') + ')';
-        A.L.world.style.transform = at(1 + .05 * e);
+        A.L.world.style.transform = at(1 + .05 * e * D);
       } else if (way === 'dust') {
         /* formed of the dust of the ground: grains gather, fine first, until the sheet is whole */
         const G = [[7, 9, 0], [13, 11, .1], [19, 23, .22], [31, 29, .36], [43, 47, .5]], img = [], size = [], pos = [];
@@ -159,7 +162,7 @@
       } else if (way === 'lid') {
         /* the eyes opened */
         b.clipPath = 'ellipse(' + (70 + e * 50) + '% ' + (e * 78) + '% at 50% 50%)';
-        B.L.world.style.transform = at(1.22 - .22 * e); A.L.world.style.transform = at(1 + .05 * e);
+        B.L.world.style.transform = at(1 + .22 * (1 - e) * D); A.L.world.style.transform = at(1 + .05 * e * D);
       }
     }
     levels.forEach(L => { if (on.has(L) !== shown.has(L)) L.el.classList.toggle('on', on.has(L)); });
@@ -187,7 +190,7 @@
     const dt = Math.min(.05, (now - then) / 1000); then = now;
     const d = want - q;
     if (REDUCED || Math.abs(d) < .0006) { q = want; draw(q); running = false; return; }
-    q += d * (1 - Math.exp(-dt * 7.5));
+    q += d * (1 - Math.exp(-dt * (LITE ? 22 : 7.5)));
     draw(q); requestAnimationFrame(loop);
   }
   function wake() {
@@ -244,7 +247,11 @@
       e.preventDefault(); go(+a.dataset.go); history.replaceState(null, '', a.getAttribute('href'));
     });
   }
-  addEventListener('resize', () => { const at = Math.round(q); layout(); levels.forEach(L => { L.warm = false; L.el.classList.remove('warm'); }); if (FIX === null) { scrollTo(0, at * step); q = want = at; } draw(FIX ?? q); });
+  let sizedW = innerWidth, sizedH = innerHeight;
+  addEventListener('resize', () => {
+    if (LITE && innerWidth === sizedW && Math.abs(innerHeight - sizedH) < 200) return;
+    sizedW = innerWidth; sizedH = innerHeight;
+    const at = Math.round(q); layout(); levels.forEach(L => { L.warm = false; L.el.classList.remove('warm'); }); if (FIX === null) { scrollTo(0, at * step); q = want = at; } draw(FIX ?? q); });
 
   /* ---------- begin ---------- */
   layout();

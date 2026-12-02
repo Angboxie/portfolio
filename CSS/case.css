@@ -159,3 +159,4 @@ p, .hero-sub, .c-body p, .c-step p, .c-pair p, .r-desc, li p { font-family: var(
 .c-sec.dark .shot-frame, .c-sec.dark .c-frame { border-color: var(--dark-fg); }
 .c-meta { border-top: 3px solid var(--fg); }
 .hero h1 em { display: inline-block; line-height: .9; }
+@media (pointer: coarse), (max-width: 860px) { .hero h1, .c-title, .next-title { filter: none; } }

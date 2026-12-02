@@ -283,9 +283,17 @@ html:not(.tall) .touch span { display: inline; }
 /* the verse steps aside while the eye travels down the cross */
 .eye .verse { opacity: var(--fade, 1); }
 
-/* touch screens: the cheap edge on the type, and no grain layer to blend every frame */
+/* nothing moves on a chapter that is not the one in front */
+.st:not(.here) .turn, .st:not(.here) .spark::before, .st:not(.here) .spark::after { animation-play-state: paused; }
+
+/* touch screens: nothing that has to be filtered or blended while it is drawn. Clean edges on the type, the
+   screenshots arrive already printed, no grain, and nothing turning by itself */
 @media (pointer: coarse), (max-width: 860px) {
-  .rough { filter: url(#rough-s); }
+  .rough, .say, .han { filter: none; }
   .grain { display: none; }
   .shot::after { display: none; }
+  .shot, .shot:hover { background: var(--plate); scale: none; transition: none; }
+  .shot img, .shot:hover img { filter: none; mix-blend-mode: normal; transition: none; }
+  .seal .turn { animation: none; will-change: auto; }
 }
+.shot picture { display: contents; }
